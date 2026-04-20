@@ -1,0 +1,429 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 832 >>
+stream
+q 0.90 g 0.00 667.00 612.00 125.00 re f Q
+2.00 w 54.00 654.00 m 558.00 654.00 l S
+BT /F1 26 Tf 1 0 0 1 54.00 597.00 Tm (Network-Based Mini SOC Lab) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 559.00 Tm (Final Project Report) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 513.00 Tm (Prepared By) Tj ET
+BT /F1 12 Tf 1 0 0 1 74.00 493.00 Tm (Ahmed Aamer) Tj ET
+BT /F1 12 Tf 1 0 0 1 74.00 475.00 Tm (Jana Yasser) Tj ET
+BT /F1 12 Tf 1 0 0 1 74.00 457.00 Tm (Menna Mohamed) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 425.00 Tm (Arab Academy for Science, Technology and Maritime Transport) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 407.00 Tm (College of Computer Science) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 389.00 Tm (Major: Cyber Security) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 371.00 Tm (Subject: Professional Tr. In Cybersecurity II) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 1) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Length 3207 >>
+stream
+BT /F1 22 Tf 1 0 0 1 54.00 728.00 Tm (Final Report) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 696.00 Tm (Threat Pulse - Network-Based Mini SOC Lab) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 678.00 Tm (Prepared from the validated project documentation and confirmed lab findings.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 646.00 Tm (**Project:** Threat Pulse) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 628.00 Tm (**Date:** April 2026) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 610.00 Tm (**Platform:** Security Onion 2.4 on VMware Workstation) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 592.00 Tm (**Author:** Ahmed Aamer) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 568.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 544.00 Tm (1. Executive Summary) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 517.00 Tm (This project built a fully functional network-based Security Operations Center lab) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 501.00 Tm (inside VMware Workstation. The lab used three virtual machines -- Security Onion 2.4) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 485.00 Tm (as the SOC platform, Kali Linux as the attacker, and Ubuntu 22.04 as the victim --) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 469.00 Tm (connected through isolated virtual networks that allowed passive network monitoring) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 453.00 Tm (without touching any real infrastructure.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 429.00 Tm (Six offensive scenarios were executed from Kali against Ubuntu: a port and service) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 413.00 Tm (scan, SSH brute force, FTP brute force, HTTP directory traversal and web probing, an) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 397.00 Tm (ICMP flood, and a reverse shell simulation. All six scenarios were confirmed visible) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 381.00 Tm (in Zeek network logs. Five of the six produced meaningful Suricata signature alerts.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 365.00 Tm (The one gap -- the successful Netcat reverse shell on 4444/tcp -- was detected through) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 349.00 Tm (Zeek connection telemetry but did not generate a dedicated IDS signature, which is a) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 333.00 Tm (realistic and instructive finding.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 309.00 Tm (The lab demonstrated that a properly deployed sensor stack can provide reliable,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 293.00 Tm (multi-source confirmation of diverse attack behaviors using only open-source tooling) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 277.00 Tm (on commodity hardware.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 253.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 229.00 Tm (2. Lab Architecture) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 202.00 Tm (2.1 Network Design) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 180.00 Tm (The lab used two VMware virtual networks to separate concerns:) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 150.00 Tm (VMnet4 had DHCP disabled. All lab IP addresses were assigned statically to maintain) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 134.00 Tm (predictable addressing throughout the attack and analysis phases.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 110.00 Tm (2.2 Virtual Machine Specifications) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 82.00 Tm (2.3 Security Onion Sensor Placement) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 2) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Length 3651 >>
+stream
+BT /F1 11 Tf 1 0 0 1 54.00 722.00 Tm (Security Onion used two network interfaces:) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 698.00 Tm (- **ens160** -- connected to VMnet3, assigned `192.168.100.50`, used for) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 682.00 Tm (  management and web UI access) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 664.00 Tm (- **ens192** -- connected to VMnet4, no IP address assigned, used as the) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 648.00 Tm (  passive monitor interface) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 624.00 Tm (Leaving ens192 without an IP address is intentional. A numbered monitor interface) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 608.00 Tm (could participate in routing or respond to traffic, which would compromise passive) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 592.00 Tm (visibility and potentially interfere with the monitored sessions.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 568.00 Tm (2.4 Network Diagram) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 546.00 Tm (???????????????????????????????????????????????????????????????????) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 528.00 Tm (?                      VMware Host \(Windows\)                      ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 510.00 Tm (?                                                                 ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 492.00 Tm (?   VMnet3  192.168.100.0/24   \(management\)                       ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 474.00 Tm (?   VMnet4  10.0.0.0/24        \(lab traffic, no DHCP\)             ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 456.00 Tm (?                                                                 ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 438.00 Tm (?  ???????????????????  attack  ?????????????????????            ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 420.00 Tm (?  ?  Kali Linux     ????????????  Ubuntu 22.04     ?            ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 402.00 Tm (?  ?  10.0.0.10      ?          ?  10.0.0.20        ?            ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 384.00 Tm (?  ???????????????????          ?????????????????????            ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 366.00 Tm (?           ????????????????????????????????                     ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 348.00 Tm (?                          ?  VMnet4 traffic                      ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 330.00 Tm (?                          ?                                      ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 312.00 Tm (?          ???????????????????????????????????                   ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 294.00 Tm (?          ?       Security Onion 2.4         ?                   ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 276.00 Tm (?          ?  ens160 -> 192.168.100.50 VMnet3 ?                   ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 258.00 Tm (?          ?  ens192 -> no IP         VMnet4  ?                   ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 240.00 Tm (?          ???????????????????????????????????                   ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 222.00 Tm (?                          ?                                      ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 204.00 Tm (?          Host browser -> https://192.168.100.50                  ?) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 186.00 Tm (???????????????????????????????????????????????????????????????????) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 162.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 138.00 Tm (3. Tools and Technologies) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 105.00 Tm (3.1 How Zeek and Suricata Differ) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 83.00 Tm (**Zeek** operates as a network metadata engine. It parses every observed session and) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 3) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Length 3633 >>
+stream
+BT /F1 11 Tf 1 0 0 1 54.00 728.00 Tm (writes typed log files -- conn.log for connection summaries, http.log for HTTP) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 712.00 Tm (requests, ssh.log for SSH sessions, dns.log for DNS queries, and so on. Zeek does) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 696.00 Tm (not alert by default. Its value is the rich, structured telemetry that enables) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 680.00 Tm (analysts to reconstruct exactly what happened on the network, even when no signature) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 664.00 Tm (fired.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 640.00 Tm (**Suricata** operates as a signature-based intrusion detection system. It evaluates) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 624.00 Tm (observed traffic against a library of rules and generates alerts when a match is) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 608.00 Tm (found. Suricata is fast and produces actionable high-confidence alerts for known bad) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 592.00 Tm (behaviors, but it depends on signatures existing for the activity being observed.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 568.00 Tm (Together, they form a complementary detection layer: Suricata surfaces known threats) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 552.00 Tm (quickly, while Zeek provides the supporting evidence and catches activity that has) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 536.00 Tm (no signature.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 512.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 488.00 Tm (4. Attack Scenarios) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 461.00 Tm (All attacks were executed from the Kali attacker \(10.0.0.10\) against the Ubuntu) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 445.00 Tm (victim \(10.0.0.20\) during a controlled testing window on 2026-04-20.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 421.00 Tm (4.1 Phase 4 -- Verification Traffic) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 399.00 Tm (Before executing full attack scenarios, basic traffic was generated to confirm that) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 383.00 Tm (Zeek and Suricata were both observing the monitored segment correctly.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 353.00 Tm (Both tools confirmed visibility before any attack traffic was generated.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 329.00 Tm (4.2 Attack 1 -- Port and Service Scan) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 307.00 Tm (**Time:** 2026-04-20 01:32 UTC) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 289.00 Tm (**Command:** nmap -sS -sV -O 10.0.0.20 -oN /tmp/nmap-scan.txt) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 271.00 Tm (**Objective:** Enumerate open ports, running services, and OS fingerprint on the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 255.00 Tm (victim.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 231.00 Tm (Nmap performed a SYN scan across all common ports, followed by service version) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 215.00 Tm (probing and OS detection. The Zeek conn.log showed repeated short-lived TCP) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 199.00 Tm (connections from 10.0.0.10 to dozens of ports on 10.0.0.20. The http.log captured) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 183.00 Tm (NSE-generated HTTP requests to probing paths such as /HNAP1, /evox/about, and /sdk.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 159.00 Tm (Suricata generated multiple alerts including ET SCAN Suspicious inbound to mySQL) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 143.00 Tm (port 3306, ET SCAN NMAP OS Detection Probe, and ET SCAN Potential VNC Scan) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 127.00 Tm (5800-5820.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 103.00 Tm (4.3 Attack 2 -- SSH Brute Force) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 81.00 Tm (**Time:** 2026-04-20 01:33 UTC) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 4) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 3864 >>
+stream
+BT /F1 11 Tf 1 0 0 1 54.00 728.00 Tm (**Command:** hydra -l victim -P /usr/share/wordlists/rockyou.txt 10.0.0.20 ssh -t 4) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 712.00 Tm (-V -f) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 694.00 Tm (**Objective:** Attempt repeated password guessing against the victim SSH service.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 670.00 Tm (Hydra generated a sustained burst of SSH authentication attempts using the rockyou) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 654.00 Tm (wordlist. Zeek's ssh.log recorded multiple sessions from 10.0.0.10 with) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 638.00 Tm (auth_success: false and auth_attempts: 5, clearly indicating repeated failed) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 622.00 Tm (authentication. Suricata generated ET SCAN Potential SSH Scan, ET SCAN Potential SSH) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 606.00 Tm (Scan OUTBOUND, and ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 590.00 Tm (Attack.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 566.00 Tm (This was one of the strongest dual-source detections in the lab, with both Zeek and) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 550.00 Tm (Suricata providing independent, protocol-level confirmation of the brute-force) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 534.00 Tm (pattern.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 510.00 Tm (4.4 Attack 3 -- FTP Brute Force) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 488.00 Tm (**Time:** 2026-04-20 01:34 UTC) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 470.00 Tm (**Command:** hydra -l victim -P /usr/share/wordlists/rockyou.txt 10.0.0.20 ftp -t 4) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 454.00 Tm (-V -f) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 436.00 Tm (**Objective:** Attempt repeated password guessing against the victim FTP service.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 412.00 Tm (Hydra targeted the vsftpd service on 21/tcp. Zeek's conn.log showed repeated) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 396.00 Tm (short-duration TCP sessions from 10.0.0.10 to port 21, consistent with repeated FTP) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 380.00 Tm (login attempts within a narrow time window. No dedicated ftp.log was present on this) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 364.00 Tm (deployment, but connection metadata alone was sufficient to establish the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 348.00 Tm (brute-force pattern.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 324.00 Tm (Suricata generated ET SCAN Potential FTP Brute-Force attempt response, triggered on) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 308.00 Tm (the repeated 530 Login incorrect. server responses.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 284.00 Tm (4.5 Attack 4 -- HTTP Directory Traversal and Web Probing) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 262.00 Tm (**Time:** 2026-04-20 01:35 UTC) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 244.00 Tm (**Commands:** nikto -h http://10.0.0.20 and targeted curl requests to /etc/passwd,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 228.00 Tm (/.htaccess, and similar paths) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 210.00 Tm (**Objective:** Probe the victim Apache service for web vulnerabilities and) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 194.00 Tm (misconfigurations.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 170.00 Tm (Nikto generated dozens of HTTP requests covering known exploit paths, CGI probes,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 154.00 Tm (default file checks, and directory traversal attempts. Zeek's http.log captured the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 138.00 Tm (full request sequence with suspicious URIs, known Nikto and NSE user agents, and 404) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 122.00 Tm (responses to probing paths.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 98.00 Tm (Suricata fired multiple web exploit signatures including GPL EXPLOIT .htr access,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 82.00 Tm (GPL EXPLOIT ISAPI .ida access, GPL WEB_SERVER .htaccess access, and GPL EXPLOIT) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 5) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Length 3592 >>
+stream
+BT /F1 11 Tf 1 0 0 1 54.00 728.00 Tm (unicode directory traversal attempt. This was the broadest multi-signature scenario) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 712.00 Tm (in the lab.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 688.00 Tm (4.6 Attack 5 -- ICMP Flood) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 666.00 Tm (**Time:** 2026-04-20 01:50 UTC) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 648.00 Tm (**Commands:** sudo hping3 -1 --flood 10.0.0.20 \(30 seconds\) and sudo hping3 -1 -c) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 632.00 Tm (200 10.0.0.20 \(controlled\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 614.00 Tm (**Objective:** Simulate a volumetric denial-of-service using a sustained ICMP flood.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 590.00 Tm (The hping3 flood generated an extremely high rate of ICMP packets from 10.0.0.10 to) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 574.00 Tm (10.0.0.20. Zeek's conn.log confirmed a flood session with multi-million packet) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 558.00 Tm (counts over approximately 122 seconds, as well as a controlled validation run) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 542.00 Tm (showing orig_pkts: 57 and resp_pkts: 57. Suricata did not generate a distinct,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 526.00 Tm (high-confidence flood signature during the final validation window.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 502.00 Tm (This scenario highlighted that Zeek provides better evidence for volumetric) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 486.00 Tm (anomalies than signature-based IDS, because IDS rules for flood behavior typically) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 470.00 Tm (depend on thresholding configurations that may not be tuned for a lab environment.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 446.00 Tm (4.7 Attack 6 -- Reverse Shell Simulation) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 424.00 Tm (**Time:** 2026-04-20 01:57 UTC) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 406.00 Tm (**Commands:** nc -lvnp 4444 on Ubuntu, nc 10.0.0.20 4444 from Kali) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 388.00 Tm (**Objective:** Simulate a successful command-and-control callback over a) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 372.00 Tm (non-standard port.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 348.00 Tm (A Netcat listener was started on Ubuntu on 4444/tcp. Kali then connected to it,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 332.00 Tm (simulating an attacker establishing a reverse shell. Zeek's conn.log recorded the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 316.00 Tm (completed TCP session: 10.0.0.10 -> 10.0.0.20:4444, conn_state: SF \(successfully) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 300.00 Tm (completed\), duration: 94.84, orig_bytes: 34. Suricata did not generate a dedicated) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 284.00 Tm (alert for this session.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 260.00 Tm (This outcome reflects a real-world SOC challenge: basic Netcat traffic on an) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 244.00 Tm (arbitrary port has no malicious payload characteristics that standard IDS signatures) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 228.00 Tm (can match. Detecting this type of activity in a production environment would require) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 212.00 Tm (custom local rules, port-usage baselines, or behavioral hunting on Zeek telemetry.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 188.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 164.00 Tm (5. Detection Results) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 137.00 Tm (5.1 Summary Matrix) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 109.00 Tm (5.2 Detection Coverage) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 87.00 Tm (- **Zeek confirmed:** 6 of 6 attack scenarios \(100%\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 6) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 4079 >>
+stream
+BT /F1 11 Tf 1 0 0 1 66.00 728.00 Tm (- **Suricata confirmed:** 5 of 6 attack scenarios with dedicated signatures) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 712.00 Tm (  \(83%\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 694.00 Tm (- **Dual-source confirmation:** 5 of 6 scenarios confirmed by both tools) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 678.00 Tm (  independently) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 654.00 Tm (5.3 Strongest Detections) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 632.00 Tm (The SSH brute force, port scan, and HTTP probing scenarios produced the richest) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 616.00 Tm (combined detection story. In each case, Zeek provided protocol-level telemetry \(SSH) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 600.00 Tm (auth failure patterns, Nmap NSE probe sequences, Nikto URI patterns\) and Suricata) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 584.00 Tm (independently generated multiple high-confidence signatures for the same activity.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 568.00 Tm (Either source alone would have been sufficient to identify the attack. Together they) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 552.00 Tm (provided investigator confidence without requiring manual correlation.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 528.00 Tm (5.4 Detection Gaps) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 506.00 Tm (**ICMP flood:** Zeek provided strong volumetric evidence through connection) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 490.00 Tm (metadata. Suricata did not generate a high-confidence flood-specific signature. ICMP) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 474.00 Tm (threshold-based rules exist in the standard rule sets, but their trigger thresholds) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 458.00 Tm (are typically calibrated for production traffic volumes and may not fire reliably in) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 442.00 Tm (a lab environment without tuning.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 418.00 Tm (**Reverse shell simulation:** The Netcat session was clearly visible in Zeek's) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 402.00 Tm (conn.log and was confirmed manually through the Ubuntu terminal. Suricata did not) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 386.00 Tm (alert because standard IDS signatures for reverse shells typically look for specific) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 370.00 Tm (shellcode patterns, known C2 domains, or payload characteristics. A plain Netcat) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 354.00 Tm (connection to an arbitrary port generates none of those indicators. This is a) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 338.00 Tm (meaningful finding: an attacker using basic tools on non-standard ports can evade) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 322.00 Tm (default signature coverage while remaining fully visible in network telemetry.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 298.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 274.00 Tm (6. Key Findings) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 247.00 Tm (6.1 Zeek Provides the Most Reliable Coverage) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 225.00 Tm (Zeek confirmed all six attack scenarios without exception. It captured SSH) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 209.00 Tm (authentication failures with attempt counts, HTTP request sequences with full URI) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 193.00 Tm (paths, ICMP packet volumes with duration, and successful TCP sessions with byte) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 177.00 Tm (counts and connection state. This makes Zeek the primary evidence source in this lab) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 161.00 Tm (and a critical tool in any analyst workflow that goes beyond alert-only triage.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 137.00 Tm (6.2 Suricata Performs Best Against Known Tool Signatures) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 115.00 Tm (Suricata's strongest results came from scenarios involving well-known attack tools --) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 99.00 Tm (Nmap, Hydra, and Nikto -- where the tool behavior itself is well-represented in the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 83.00 Tm (ET and GPL rule sets. User agents, connection patterns, and known request signatures) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 7) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Length 3924 >>
+stream
+BT /F1 11 Tf 1 0 0 1 54.00 728.00 Tm (all contributed to clear, actionable alert output. Suricata is most effective as a) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 712.00 Tm (first-pass filter that surfaces known bad behavior quickly.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 688.00 Tm (6.3 Alerts and Telemetry Are Complementary, Not Interchangeable) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 666.00 Tm (The reverse shell scenario demonstrated that a successful, meaningful attack can be) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 650.00 Tm (invisible to signature-based detection while remaining fully visible in network) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 634.00 Tm (telemetry. This is not a failure of either tool -- it is an expected characteristic) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 618.00 Tm (of signature-based IDS that requires a complementary hunting workflow. An analyst) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 602.00 Tm (using only the Alerts view would have missed the Netcat session entirely. An analyst) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 586.00 Tm (combining alert triage with Zeek-based hunting in the SOC Hunt interface would have) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 570.00 Tm (found it.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 546.00 Tm (6.4 Network Isolation Design Matters) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 524.00 Tm (Separating the management network \(VMnet3\) from the monitored lab segment \(VMnet4\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 508.00 Tm (simplified the entire project. Security Onion could be reached reliably from the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 492.00 Tm (host browser for alert review while simultaneously monitoring attack traffic on the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 476.00 Tm (isolated segment. The decision to leave the monitor NIC without an IP address was) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 460.00 Tm (confirmed as correct -- the passive interface observed all traffic without) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 444.00 Tm (contributing any packets of its own.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 420.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 396.00 Tm (7. Lessons Learned) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 369.00 Tm (7.1 Infrastructure Setup) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 347.00 Tm (Assigning static IPs to all three VMs and disabling DHCP on VMnet4 eliminated a) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 331.00 Tm (class of troubleshooting problems that would otherwise recur throughout the project.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 315.00 Tm (Predictable addressing made log analysis, Suricata alert correlation, and SOC Hunt) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 299.00 Tm (queries straightforward from the start.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 275.00 Tm (The Security Onion EVAL mode installation in air-gapped ISO mode worked reliably and) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 259.00 Tm (required no internet access during setup, which simplified the network configuration) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 243.00 Tm (significantly.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 219.00 Tm (7.2 Detection Engineering) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 197.00 Tm (Not every suspicious session generates an alert. The Netcat reverse shell showed) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 181.00 Tm (this clearly. Effective SOC practice requires analysts to treat alerts as a starting) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 165.00 Tm (point, not a complete picture. Zeek-based hunting -- querying for unusual ports,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 149.00 Tm (abnormal session durations, or high-volume connections from known internal hosts --) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 133.00 Tm (is essential for finding activity that has no signature.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 109.00 Tm (Time range selection in the Security Onion web interface is operationally important.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 93.00 Tm (Alert visibility was highly sensitive to the selected time window. Widening the time) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 8) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Length 2852 >>
+stream
+BT /F1 11 Tf 1 0 0 1 54.00 728.00 Tm (range was necessary to surface completed attack activity reliably during the) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 712.00 Tm (analysis phase.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 688.00 Tm (7.3 Tool Behavior at Scale) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 666.00 Tm (Hydra's SSH brute force generated immediate, high-confidence detection from both) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 650.00 Tm (Zeek and Suricata, making it the most straightforward scenario to confirm. Nikto) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 634.00 Tm (generated the broadest Suricata alert coverage because web exploit signatures are) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 618.00 Tm (numerous and well-maintained. ICMP flood detection required Zeek metadata rather) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 602.00 Tm (than IDS signatures, which is a useful calibration point for future rule-tuning) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 586.00 Tm (decisions.) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 562.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 538.00 Tm (8. Recommendations for Future Work) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 505.00 Tm (---) Tj ET
+BT /F1 15 Tf 1 0 0 1 54.00 481.00 Tm (9. Evidence Appendix) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 454.00 Tm (The following evidence was collected during Phases 4 and 5 and is referenced) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 438.00 Tm (throughout this report.) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 414.00 Tm (9.1 Zeek Evidence Locations) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 386.00 Tm (9.2 Suricata Evidence Location) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 364.00 Tm (Suricata events were stored in timestamped files under /nsm/suricata/. Files follow) Tj ET
+BT /F1 11 Tf 1 0 0 1 54.00 348.00 Tm (the pattern eve-<timestamp>.json. The alert extraction command used during analysis:) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 324.00 Tm (sudo python3 - <<'PY') Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 306.00 Tm (import json) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 288.00 Tm (from pathlib import Path) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 270.00 Tm () Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 252.00 Tm (for eve_file in sorted\(Path\("/nsm/suricata/"\).glob\("eve-*.json"\)\):) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 234.00 Tm (for line in eve_file.open\("r", encoding="utf-8", errors="ignore"\):) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 216.00 Tm (try:) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 198.00 Tm (event = json.loads\(line\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 180.00 Tm (except json.JSONDecodeError:) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 162.00 Tm (continue) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 144.00 Tm (if event.get\("event_type"\) == "alert":) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 126.00 Tm (alert = event["alert"]) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 108.00 Tm (print\() Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 90.00 Tm (f"{event['timestamp']} | {alert['category']} | ") Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 9) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Length 942 >>
+stream
+BT /F1 11 Tf 1 0 0 1 72.00 728.00 Tm (f"{alert['signature']} | {event.get\('src_ip'\)} -> {event.get\('dest_ip'\)}") Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 710.00 Tm (\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 72.00 692.00 Tm (PY) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 668.00 Tm (9.3 Key Suricata Signatures Observed) Tj ET
+BT /F1 12 Tf 1 0 0 1 54.00 640.00 Tm (9.4 Related Documents) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 618.00 Tm (- [Lab Topology]\(../architecture/topology.md\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 600.00 Tm (- [Attack Log]\(../attacks/attack-log.md\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 582.00 Tm (- [Zeek Findings]\(../analysis/zeek-findings.md\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 564.00 Tm (- [Suricata Alerts]\(../analysis/suricata-alerts.md\)) Tj ET
+BT /F1 11 Tf 1 0 0 1 66.00 546.00 Tm (- [Detection Summary]\(../analysis/detections-summary.md\)) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 10) Tj ET
+BT /F1 9 Tf 1 0 0 1 54.00 32 Tm (Page 10) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Pages /Kids [13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R] /Count 10 >>
+endobj
+13 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+14 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+15 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+16 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+17 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+18 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+19 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+20 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 9 0 R >>
+endobj
+21 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+22 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 11 0 R >>
+endobj
+23 0 obj
+<< /Type /Catalog /Pages 12 0 R >>
+endobj
+xref
+0 24
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000968 00000 n 
+0000004227 00000 n 
+0000007930 00000 n 
+0000011615 00000 n 
+0000015531 00000 n 
+0000019175 00000 n 
+0000023306 00000 n 
+0000027282 00000 n 
+0000030187 00000 n 
+0000031181 00000 n 
+0000031304 00000 n 
+0000031432 00000 n 
+0000031560 00000 n 
+0000031688 00000 n 
+0000031816 00000 n 
+0000031944 00000 n 
+0000032072 00000 n 
+0000032200 00000 n 
+0000032328 00000 n 
+0000032457 00000 n 
+0000032586 00000 n 
+trailer
+<< /Size 24 /Root 23 0 R >>
+startxref
+32637
+%%EOF

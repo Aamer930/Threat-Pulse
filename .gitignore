@@ -1,0 +1,25 @@
+# ISO files — too large for version control
+ISO/
+*.iso
+
+# Claude Code project files
+.claude/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Windows system files
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
